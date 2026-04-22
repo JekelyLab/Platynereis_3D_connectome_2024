@@ -21,15 +21,15 @@ setwd('Figures/Suppl_Figure_predicted_synapses')
 #first we demonstrate the overlap algorythm on PRC and IN1 cells
 #read the neurons from Catmaid, without smoothing
 
-PRC = read.neurons.catmaid('celltype1$', pid=11, fetch.annotations = F)
-IN1 = read.neurons.catmaid('celltype2$', pid=11, fetch.annotations = F)
+PRC = read.neurons.catmaid('celltype1$', pid = pid, fetch.annotations = F)
+IN1 = read.neurons.catmaid('celltype2$', pid = pid, fetch.annotations = F)
 
 
 #Calculate overlap between neurons  
 system.time(overlap_PRC_IN1 <-  overlap_score(PRC, IN1, delta = 160, progress = TRUE))
 
 #get synapses between PRC and IN1 cells
-PRC_IN1_connectors <- catmaid_get_connectors_between(pre_skids = names(PRC), post_skids = names(IN1), pid=11)
+PRC_IN1_connectors <- catmaid_get_connectors_between(pre_skids = names(PRC), post_skids = names(IN1), pid = pid)
 #tabulate the results
 PRC_IN1_connectors_tab=table(PRC_IN1_connectors[,1:2])
 # create empty connectivity matrix
@@ -58,7 +58,7 @@ cor(c(PRC_IN1_conn_mat), c(overlap_PRC_IN1))
 skids_by_2annotations <- function(annotation1,annotation2){
   annotations_cells = list()
   annotation1 <- paste("^", annotation1, "$", sep ="")
-  annotations_cells[[1]] <- catmaid_get_annotations_for_skeletons(annotation1, pid = 11, conn=conn_http1)
+  annotations_cells[[1]] <- catmaid_get_annotations_for_skeletons(annotation1, pid = pid, conn=conn_http1)
   #we retrieve those skeletons that are also annotated with right_side
   return(unlist(lapply(annotations_cells,function(x) x[x$annotation==annotation2,1])))
 }
@@ -71,7 +71,7 @@ episphere_skids <- c(episphere_skidsMN,episphere_skidsSN,episphere_skidsIN)
 #total number of unique episphere skids of SN IN MN cells
 length(unique(episphere_skids))
 
-episphere_skeletons <- read.neurons.catmaid(unique(episphere_skids), pid=11, conn=conn_http1)
+episphere_skeletons <- read.neurons.catmaid(unique(episphere_skids), pid = pid, conn=conn_http1)
 
 #calculate overlap between all episphere neurons
 system.time(overlap_episphere <- overlap_score(episphere_skeletons, episphere_skeletons, delta=160, progress = TRUE))
@@ -120,13 +120,13 @@ source("~/R/conn.R")
 # and your code won't contain potentially compromising info
 
 #read the neurons from Catmaid, without smoothing with sigma
-neurons_in_celltypes = read.neurons.catmaid('^celltype$', pid=11, fetch.annotations = F)
+neurons_in_celltypes = read.neurons.catmaid('^celltype$', pid = pid, fetch.annotations = F)
 
 ## S3 method for class 'neuron'
 plot3d(neurons_in_celltypes, WithLine = TRUE, WithNodes = TRUE,PlotSubTrees = TRUE,add = TRUE, col = NULL, soma = T)
 close3d()
 #get synapses between PRC and IN1 cells
-neurons_in_celltypes_conn <- catmaid_get_connectors_between(pre_skids = names(neurons_in_celltypes), post_skids = names(neurons_in_celltypes), pid=11)
+neurons_in_celltypes_conn <- catmaid_get_connectors_between(pre_skids = names(neurons_in_celltypes), post_skids = names(neurons_in_celltypes), pid = pid)
 
 #tabulate the results
 neurons_in_celltypes_conn_tab=table(neurons_in_celltypes_conn[,1:2])

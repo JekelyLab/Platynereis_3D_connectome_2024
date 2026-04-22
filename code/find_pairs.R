@@ -6,22 +6,22 @@ source("~/R/conn.R")
 source("code/Natverse_functions_and_conn.R")
 
 # get all skids with annotations decussating, commissural, contralateral
-skids_decussating <- catmaid_skids("annotation:^decussating$", pid=11)
-skids_commissural <- catmaid_skids("annotation:^commissural$", pid=11)
-skids_contralateral <- catmaid_skids("annotation:^contralateral$", pid=11)
+skids_decussating <- catmaid_skids("annotation:^decussating$", pid = pid)
+skids_commissural <- catmaid_skids("annotation:^commissural$", pid = pid)
+skids_contralateral <- catmaid_skids("annotation:^contralateral$", pid = pid)
 
 skids_crossing <- unique(c(skids_decussating, skids_commissural, skids_contralateral))
 
 # other variables that will be needed later
-skids_celltype <-  catmaid_skids("annotation:celltype$", pid=11)
-midline <- read.neuron.catmaid(2428987, pid = 11)
+skids_celltype <-  catmaid_skids("annotation:celltype$", pid = pid)
+midline <- read.neuron.catmaid(2428987, pid = pid)
 
 # check if it has synapses from/to known celltypes, throw out if it doesn't
 # maybe the we could check those that don't in the future, but for now let's
 # stick to more promising ones
 connected_skids <- catmaid_get_connectors_between(skids_crossing,
                                                   skids_celltype,
-                                                  pid=11) %>%
+                                                  pid = pid) %>%
   select(pre_skid,
          post_skid) %>%
   unlist() %>%
@@ -35,11 +35,11 @@ skids_to_search <- intersect(skids_crossing,
 # separate into SN, IN, MN subsets for easier searching
 
 skids_SN <- catmaid_skids("annotation:^Sensory neuron$",
-                          pid=11)
+                          pid = pid)
 skids_IN <- catmaid_skids("annotation:^interneuron$",
-                          pid=11)
+                          pid = pid)
 skids_MN <- catmaid_skids("annotation:^motorneuron$",
-                          pid=11)
+                          pid = pid)
 
 skids_SN_to_search <- intersect(skids_to_search,
                                 skids_SN)
@@ -53,7 +53,7 @@ skids_MN_to_search <- intersect(skids_to_search,
 for (k in seq_along(skids_to_search)) {
   print(skids_to_search[k])
   neuron1 <- read.neuron.catmaid(skids_to_search[k],
-                                 pid=11)
+                                 pid = pid)
   #distance <- 999999999999
   #for (i in seq_along(neuron1$d$PointNo)) {
   #  xyz1 <- c(neuron1$d$X[i],
@@ -95,7 +95,7 @@ for (k in seq_along(skids_to_search)) {
   
   # find all other skids (from the same set of annotations) which cross within
   # distance x
-  path <- paste("11/node/list?",
+  path <- paste(pid, "/node/list?",
                 "left=", xyz[1] - 175, "&",
                 "top=", xyz[2] - 175, "&",
                 "z1=", xyz[3] - 175, "&",
@@ -128,7 +128,7 @@ for (k in seq_along(skids_to_search)) {
   
   # get skids on opposite side of our neuron
   annot_neuron1 <- catmaid_get_annotations_for_skeletons(skids_to_search[k],
-                                                           pid=11)
+                                                           pid = pid)
   if (nrow(
     filter(annot_neuron1, annotation == "left_side"))
     >0 ) {
@@ -140,7 +140,7 @@ for (k in seq_along(skids_to_search)) {
   }
   
   skids_bb_contra <- catmaid_get_annotations_for_skeletons(skids_bb_filtered,
-                                                           pid=11) %>%
+                                                           pid = pid) %>%
     filter(annotation == opposite_side) %>%
     select(skid) %>%
     unname() %>%
@@ -153,9 +153,9 @@ for (k in seq_along(skids_to_search)) {
   print("skids contra")
   print(skids_bb_contra)
   neurons_bb_contra <- read.neurons.catmaid(skids_bb_contra,
-                                              pid=11)
+                                              pid = pid)
     
-  neuron1_name <- catmaid_get_neuronnames(skids_to_search[k], pid=11)
+  neuron1_name <- catmaid_get_neuronnames(skids_to_search[k], pid = pid)
   print(neuron1_name)
 
   plot_background_ventral()

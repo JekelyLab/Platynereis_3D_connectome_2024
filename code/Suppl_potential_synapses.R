@@ -11,8 +11,8 @@ library(parallel)
 #this section was used to test the potential_synapses algorhythm on PRC and IN1 cells
 
 #read the neurons from Catmaid, without smoothing with sigma
-PRC = read.neurons.catmaid('celltype1$', pid=11, fetch.annotations = F)
-IN1 = read.neurons.catmaid('celltype2$', pid=11, fetch.annotations = F)
+PRC = read.neurons.catmaid('celltype1$', pid = pid, fetch.annotations = F)
+IN1 = read.neurons.catmaid('celltype2$', pid = pid, fetch.annotations = F)
 
 ## S3 method for class 'neuron'
 plot3d(PRC, WithLine = TRUE, WithNodes = TRUE,PlotSubTrees = TRUE,add = TRUE, col = NULL, soma = T)
@@ -42,7 +42,7 @@ system.time(PRC_d2<-dotprops(PRC,resample=1,k=5,.parallel=TRUE))
 
 
 #get synapses between PRC and IN1 cells
-PRC_IN1_connectors <- catmaid_get_connectors_between(pre_skids = names(PRC), post_skids = names(IN1), pid=11)
+PRC_IN1_connectors <- catmaid_get_connectors_between(pre_skids = names(PRC), post_skids = names(IN1), pid = pid)
 
 #tabulate the results
 PRC_IN1_connectors_tab=table(PRC_IN1_connectors[,1:2])
@@ -133,13 +133,13 @@ source("~/R/conn.R")
 # and your code won't contain potentially compromising info
 
 #read the neurons from Catmaid, without smoothing with sigma
-neurons_in_celltypes = read.neurons.catmaid('^celltype$', pid=11, fetch.annotations = F)
+neurons_in_celltypes = read.neurons.catmaid('^celltype$', pid = pid, fetch.annotations = F)
 
 ## S3 method for class 'neuron'
 plot3d(neurons_in_celltypes, WithLine = TRUE, WithNodes = TRUE,PlotSubTrees = TRUE,add = TRUE, col = NULL, soma = T)
 
 #get synapses between PRC and IN1 cells
-neurons_in_celltypes_conn <- catmaid_get_connectors_between(pre_skids = names(neurons_in_celltypes), post_skids = names(neurons_in_celltypes), pid=11)
+neurons_in_celltypes_conn <- catmaid_get_connectors_between(pre_skids = names(neurons_in_celltypes), post_skids = names(neurons_in_celltypes), pid = pid)
 
 #tabulate the results
 neurons_in_celltypes_conn_tab=table(neurons_in_celltypes_conn[,1:2])

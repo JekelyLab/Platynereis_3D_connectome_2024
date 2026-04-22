@@ -7,7 +7,7 @@ dir.create("synapse_tiff_stacks")
 
 # get all synapses from CATMAID
 all_syn_connectors <- catmaid_fetch(
-  path = "11/connectors/",
+  path = paste(pid, "/connectors/", sep = ""),
   body = list(
     relation_type = "presynaptic_to",
     relation_type = "postsynaptic_to",
@@ -30,7 +30,7 @@ for (nconnector in seq_along(all_syn_connectors$connectors)) {
   y=all_syn_connectors$connectors[[nconnector]][[3]]
   z=all_syn_connectors$connectors[[nconnector]][[4]]
   catmaid_fetch(
-    path = "11/crop/",
+    path = paste(pid, "/crop/", sep = ""),
     body = list(
       stack_ids=28,
       min_x=x-half_bb_size_xy,

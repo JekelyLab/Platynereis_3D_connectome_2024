@@ -3,7 +3,7 @@ library(tidyverse)
 
 source("~/R/conn.R")
 
-labels <- catmaid_get_label_stats(pid = 11)
+labels <- catmaid_get_label_stats(pid = pid)
 
 gold <- labels %>% 
   filter(str_detect(labelName, "gold")) %>%
@@ -55,7 +55,7 @@ add_siGOLD_annotation <- function(skid, neuropeptide) {
     print(paste("annotation to add:", skid, neuropeptide))
     siGOLD_annotation <- paste("expression:", neuropeptide, ":siGOLD:catmaid", sep = "")
     return(skid, neuropeptide)
-    #catmaid_set_annotations_for_skeletons(skid, siGOLD_annotation, pid = 11)
+    #catmaid_set_annotations_for_skeletons(skid, siGOLD_annotation, pid = pid)
   }
 }
 
@@ -82,7 +82,7 @@ remove_siGOLD_annotation <- function(skid, neuropeptide) {
 siGOLD_negative_neurons <- data.frame()
 for (neuropeptide in neuropeptides) {
   siGOLD_annotation <- paste("expression:", neuropeptide, ":siGOLD:catmaid", sep = "")
-  neurons_annotated <- catmaid_query_by_annotation(siGOLD_annotation, pid=11)
+  neurons_annotated <- catmaid_query_by_annotation(siGOLD_annotation, pid = pid)
   if (is.null(skids_annotated)) {
     break
   }

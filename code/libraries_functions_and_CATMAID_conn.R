@@ -208,17 +208,17 @@ plot_background_ventral2 <- function(x){
 #function to retrieve skids based on two annotations
 {
   skids_by_2annotations <- function(annotation1,annotation2){
-    skids1 <- catmaid_skids(annotation1, pid = 11)
-    skids2 <- catmaid_skids(annotation2, pid = 11)
+    skids1 <- catmaid_skids(annotation1, pid = pid)
+    skids2 <- catmaid_skids(annotation2, pid = pid)
     intersect <- intersect(skids1, skids2)
     return(intersect)
   }
   
   #function to retrieve skids based on three annotations
   skids_by_3annotations <- function(annotation1, annotation2, annotation3){
-    skids1 <- catmaid_skids(annotation1, pid = 11)
-    skids2 <- catmaid_skids(annotation2, pid = 11)
-    skids3 <- catmaid_skids(annotation3, pid = 11)
+    skids1 <- catmaid_skids(annotation1, pid = pid)
+    skids2 <- catmaid_skids(annotation2, pid = pid)
+    skids3 <- catmaid_skids(annotation3, pid = pid)
     intersect1_2 <- intersect(skids1, skids2)
     intersect1_2_3 <- intersect(intersect1_2, skids3)
     return(intersect1_2_3)
@@ -228,24 +228,24 @@ plot_background_ventral2 <- function(x){
 # read and plot neurons function ----------
 read_plot_neurons <- function(annotation1, annotation2,annotation3,
                               annotation4,annotation5,annotation6){
-  neuron1 = nlapply(read.neurons.catmaid(annotation1, pid=11),
+  neuron1 = nlapply(read.neurons.catmaid(annotation1, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
-  neuron2 = nlapply(read.neurons.catmaid(annotation2, pid=11),
+  neuron2 = nlapply(read.neurons.catmaid(annotation2, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
   if (hasArg(annotation3)){
-    neuron3 = nlapply(read.neurons.catmaid(annotation3, pid=11),
+    neuron3 = nlapply(read.neurons.catmaid(annotation3, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation4)){
-    neuron4 = nlapply(read.neurons.catmaid(annotation4, pid=11),
+    neuron4 = nlapply(read.neurons.catmaid(annotation4, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation5)){
-    neuron5 = nlapply(read.neurons.catmaid(annotation5, pid=11),
+    neuron5 = nlapply(read.neurons.catmaid(annotation5, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation6)){
-    neuron6 = nlapply(read.neurons.catmaid(annotation6, pid=11),
+    neuron6 = nlapply(read.neurons.catmaid(annotation6, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   plot_background()
@@ -279,7 +279,7 @@ read_plot_neurons <- function(annotation1, annotation2,annotation3,
 
 #read and plot a neuron function
 read_plot_neuron <- function(annotation, color){
-  neuron1 = nlapply(read.neurons.catmaid(annotation, pid=11),
+  neuron1 = nlapply(read.neurons.catmaid(annotation, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
   plot_background()
   plot3d(neuron1, WithConnectors = F, WithNodes = F, soma=TRUE, lwd=4,
@@ -289,7 +289,7 @@ read_plot_neuron <- function(annotation, color){
 
 #read and plot a neuron function
 read_plot_neuron_ventral <- function(annotation, color){
-  neuron1 = nlapply(read.neurons.catmaid(annotation, pid=11),
+  neuron1 = nlapply(read.neurons.catmaid(annotation, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
   plot_background_ventral()
   plot3d(neuron1, WithConnectors = F, WithNodes = F, soma=TRUE, lwd=4,
@@ -300,7 +300,7 @@ read_plot_neuron_ventral <- function(annotation, color){
 
 #read and plot a neuron function - add to existing panel
 read_plot_neuron_add <- function(annotation, color, alpha){
-  neuron1 = nlapply(read.neurons.catmaid(annotation, pid=11),
+  neuron1 = nlapply(read.neurons.catmaid(annotation, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
   plot3d(neuron1, WithConnectors = F, WithNodes = F, soma=TRUE, lwd=4,
          rev = FALSE, fixup = F, add=T, forceClipregion = F, alpha=alpha,
@@ -311,24 +311,24 @@ read_plot_neuron_add <- function(annotation, color, alpha){
 
 read_plot_neurons_z2 <- function(annotation1, annotation2,annotation3,
                                  annotation4,annotation5,annotation6){
-  neuron1 = nlapply(read.neurons.catmaid(annotation1, pid=11),
+  neuron1 = nlapply(read.neurons.catmaid(annotation1, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
-  neuron2 = nlapply(read.neurons.catmaid(annotation2, pid=11),
+  neuron2 = nlapply(read.neurons.catmaid(annotation2, pid = pid),
                     function(x) smooth_neuron(x, sigma=6000))
   if (hasArg(annotation3)){
-    neuron3 = nlapply(read.neurons.catmaid(annotation3, pid=11),
+    neuron3 = nlapply(read.neurons.catmaid(annotation3, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation4)){
-    neuron4 = nlapply(read.neurons.catmaid(annotation4, pid=11),
+    neuron4 = nlapply(read.neurons.catmaid(annotation4, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation5)){
-    neuron5 = nlapply(read.neurons.catmaid(annotation5, pid=11),
+    neuron5 = nlapply(read.neurons.catmaid(annotation5, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   if (hasArg(annotation6)){
-    neuron6 = nlapply(read.neurons.catmaid(annotation6, pid=11),
+    neuron6 = nlapply(read.neurons.catmaid(annotation6, pid = pid),
                       function(x) smooth_neuron(x, sigma=6000))
   }
   plot_background_z2()
@@ -429,7 +429,7 @@ crop_catmaid <- function(tagname,
         catmaid_fetch(
           path = paste(pid, "/crop/", sep = ""),
           body = list(
-            stack_ids=21,
+            stack_ids=21, # stack id is same for all versions of the database
             min_x=x-half_bb_size_x,
             min_y=y-half_bb_size_y,
             min_z=z-half_bb_size_z,

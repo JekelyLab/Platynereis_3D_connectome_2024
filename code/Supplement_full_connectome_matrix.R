@@ -22,16 +22,16 @@ source("~/R/conn.R")
 
 
 #retrieve all skeletons that are part of the connectome
-connectome_cells <- read.neurons.catmaid("^connectome$", pid=11, fetch.annotations = FALSE) 
+connectome_cells <- read.neurons.catmaid("^connectome$", pid = pid, fetch.annotations = FALSE) 
 
 #retrieve all annotations for the same skeletons
-connectome_annotations <- catmaid_get_annotations_for_skeletons("^connectome$", pid = 11)
+connectome_annotations <- catmaid_get_annotations_for_skeletons("^connectome$", pid = pid)
 
 #retrieve all by all connectivity information
 connectome_connectivity <- catmaid_get_connectors_between(pre=names(connectome_cells), 
-                                                          post=names(connectome_cells), pid=11)
+                                                          post=names(connectome_cells), pid = pid)
 #retrieve all skeleton names
-skeleton_names <- catmaid_get_neuronnames(names(connectome_cells), pid=11)
+skeleton_names <- catmaid_get_neuronnames(names(connectome_cells), pid = pid)
 
 #list of skids
 names(connectome_cells)[1]

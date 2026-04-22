@@ -5,7 +5,7 @@ source("code/Natverse_functions_and_conn.R")
 
 # get all synapses from CATMAID
 all_syn_connectors <- catmaid_fetch(
-  path = "11/connectors/",
+  path = paste(pid, "/connectors/", sep = ""),
   body = list(
     relation_type = "presynaptic_to",
     relation_type = "postsynaptic_to",
@@ -15,7 +15,7 @@ all_syn_connectors <- catmaid_fetch(
 length(all_syn_connectors$connectors)
 
 connector_ids <- unlist(unname(sapply(all_syn_connectors$connectors, "[[", 1)))
-connectivity <- catmaid_get_connectors(connector_ids, pid = 11)
+connectivity <- catmaid_get_connectors(connector_ids, pid = pid)
 length(connector_ids)
 dim(connectivity)[1]
 
@@ -130,7 +130,7 @@ skids <- conn.tb.coord %>%
   pull()
 
 # get neuron names
-names <- catmaid_get_neuronnames(skids, pid = 11)
+names <- catmaid_get_neuronnames(skids, pid = pid)
 
 conn.tb.coord.skids.names <- conn.tb.coord %>%
   mutate(names) %>%
@@ -169,7 +169,7 @@ annot_to_search <- c(
 )
 
 for (i in seq_along(skids)) {
-  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = 11)
+  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = pid)
   for (j in seq_along(annot_to_search)) {
     if (sum(annot$annotation %in% annot_to_search[j]) == 1) {
       type_of_cell[i] <- annot_to_search[j]
@@ -188,7 +188,7 @@ annot_to_search <- c(
 )
 segment_of_cell <- list()
 for (i in seq_along(skids)) {
-  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = 11)
+  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = pid)
   for (j in seq_along(annot_to_search)) {
     if (sum(annot$annotation %in% annot_to_search[j]) == 1) {
       segment_of_cell[i] <- annot_to_search[j]
@@ -204,7 +204,7 @@ for (i in seq_along(skids)) {
 annot_to_search <- c("left_side", "right_side", "middle")
 side_of_cell <- list()
 for (i in seq_along(skids)) {
-  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = 11)
+  annot <- catmaid_get_annotations_for_skeletons(skids = skids[i], pid = pid)
   for (j in seq_along(annot_to_search)) {
     if (sum(annot$annotation %in% annot_to_search[j]) == 1) {
       side_of_cell[i] <- annot_to_search[j]
@@ -221,7 +221,7 @@ celltype_annot_skids <- conn.tb.coord.skids.names %>%
   activate(nodes) %>%
   select(skids) %>%
   pull() %>%
-  catmaid_get_annotations_for_skeletons(pid = 11) %>%
+  catmaid_get_annotations_for_skeletons(pid = pid) %>%
   filter(grepl("^celltype\\d+$|^celltype_non_neuronal\\d+$", annotation)) %>%
   select(annotation, skid) %>%
   rename(skids = skid) %>%

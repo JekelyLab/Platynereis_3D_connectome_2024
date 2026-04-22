@@ -11,21 +11,21 @@ source("code/CATMAID_connection.R")
 # statistics from CATMAID ------------
 
 frag_all_annot <- as_tibble(catmaid_get_annotations_for_skeletons(
-  "^fragmentum$", pid = 11
+  "^fragmentum$", pid = pid
 ))
 
 #all skeletons
 with_soma_all_annot <- as_tibble(catmaid_get_annotations_for_skeletons(
-  "^with_soma$", pid = 11
+  "^with_soma$", pid = pid
 ))
 
-with_soma_node_count <- catmaid_get_node_count("^with_soma$", pid = 11)
-fragment_node_count <- catmaid_get_node_count("^fragmentum$", pid = 11)
+with_soma_node_count <- catmaid_get_node_count("^with_soma$", pid = pid)
+fragment_node_count <- catmaid_get_node_count("^fragmentum$", pid = pid)
 
-with_soma_postsyn <- catmaid_query_connected("^with_soma$", pid = 11)$incoming
-with_soma_presyn <- catmaid_query_connected("^with_soma$", pid = 11)$outgoing
-fragment_postsyn <- catmaid_query_connected("^fragmentum$", pid = 11)$incoming
-fragment_presyn <- catmaid_query_connected("^fragmentum$", pid = 11)$outgoing
+with_soma_postsyn <- catmaid_query_connected("^with_soma$", pid = pid)$incoming
+with_soma_presyn <- catmaid_query_connected("^with_soma$", pid = pid)$outgoing
+fragment_postsyn <- catmaid_query_connected("^fragmentum$", pid = pid)$incoming
+fragment_presyn <- catmaid_query_connected("^fragmentum$", pid = pid)$outgoing
 
 with_soma_postsyn_tb <- as_tibble(with_soma_postsyn) %>%
   mutate(connection_type = "postsynapse")

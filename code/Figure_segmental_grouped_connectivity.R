@@ -43,18 +43,18 @@ for (i in c(1:182)){
   number_of_neuron_types <- number_of_neuron_types + 1
   annotation = paste("annotation:^celltype", i, "$", sep="")
     #read presyn neuron group by annotation, also retrieve all annotation
-  celltypelist[[i]] <- read.neurons.catmaid(annotation, pid=11, fetch.annotations = FALSE) #we add the next celltype to the celltype list
+  celltypelist[[i]] <- read.neurons.catmaid(annotation, pid = pid, fetch.annotations = FALSE) #we add the next celltype to the celltype list
   #retrieve all annotations for the same neurons and create the annotations data frames
-  annotation_celltypelist[[i]] <- catmaid_get_annotations_for_skeletons(annotation, pid = 11)
+  annotation_celltypelist[[i]] <- catmaid_get_annotations_for_skeletons(annotation, pid = pid)
   }
 
 #we read all non-neuronal celltypes from 1-90 and all annotations
 for (i in c(1:90)){
   annotation = paste("annotation:^celltype_non_neuronal", i, "$", sep="")
   #read presyn neuron group by annotation, also retrieve all annotation
-  celltypelist[[i+number_of_neuron_types]] <- read.neurons.catmaid(annotation, pid=11, fetch.annotations = FALSE) #we add the next celltype to the celltype list
+  celltypelist[[i+number_of_neuron_types]] <- read.neurons.catmaid(annotation, pid = pid, fetch.annotations = FALSE) #we add the next celltype to the celltype list
   #retrieve all annotations for the same neurons and create the annotations data frames
-  annotation_celltypelist[[i+number_of_neuron_types]] <- catmaid_get_annotations_for_skeletons(annotation, pid = 11)
+  annotation_celltypelist[[i+number_of_neuron_types]] <- catmaid_get_annotations_for_skeletons(annotation, pid = pid)
 }
 
 #define the six body regions, matching the catmaid annotations
@@ -83,7 +83,7 @@ for (i in c(1:6)){  #iterate through the six body regions
         if (length(presyn_skids)==0 | length(postsyn_skids)==0) {
           N_synapses <- 0
       } else {
-          cellgroup_conn = catmaid_get_connectors_between(pre=presyn_skids, post=postsyn_skids, pid=11)
+          cellgroup_conn = catmaid_get_connectors_between(pre=presyn_skids, post=postsyn_skids, pid = pid)
           N_synapses=nrow(cellgroup_conn)
          if(length(cellgroup_conn) == 0) {N_synapses <- 0}
         }
